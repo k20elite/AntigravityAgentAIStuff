@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- SEO Meta Tags -->
+    <title>Resonance Chamber - Cyber Crystal Web Experience</title>
+    <meta name="description" content="An interactive 3D WebGL experience featuring a horizontally rotating crystal in a cave chamber, loaded with futuristic cybernetic controls, HUD systems, and responsive mouse interaction." />
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <!-- Fullscreen WebGL Canvas -->
+    <canvas id="webgl-canvas"></canvas>
+
+    <!-- Cyber HUD Overlay -->
+    <div id="hud-overlay">
+      <!-- Top Navigation/Header -->
+      <header id="hud-header">
+        <div class="header-left">
+          <span class="glow-dot animate-pulse"></span>
+          <span class="system-title">RESONANCE_CHAMBER // LV-426</span>
+        </div>
+        <div class="header-center">
+          <span class="scan-status font-mono">STATUS: SCANNING_ACTIVE</span>
+        </div>
+        <div class="header-right font-mono" id="hud-clock">
+          04:14:30.000
+        </div>
+      </header>
+
+      <!-- Left Sidebar: Telemetry & Terminal Logs -->
+      <aside id="hud-left" class="hud-panel">
+        <div class="panel-corner top-left"></div>
+        <div class="panel-corner top-right"></div>
+        <div class="panel-corner bottom-left"></div>
+        <div class="panel-corner bottom-right"></div>
+
+        <h2 class="panel-title">TELEMETRY DIAGNOSTICS</h2>
+        
+        <div class="telemetry-grid">
+          <div class="telemetry-item">
+            <span class="label">SPIN VELOCITY</span>
+            <span class="value font-mono" id="val-spin">0.05 rad/s</span>
+          </div>
+          <div class="telemetry-item">
+            <span class="label">STABILITY</span>
+            <span class="value font-mono" id="val-stability">99.85%</span>
+          </div>
+          <div class="telemetry-item">
+            <span class="label">REFRACTION IOR</span>
+            <span class="value font-mono">1.542</span>
+          </div>
+          <div class="telemetry-item">
+            <span class="label">FIELD DENSITY</span>
+            <span class="value font-mono" id="val-density">0.742 Wb/m²</span>
+          </div>
+        </div>
+
+        <div class="waveform-container">
+          <span class="label">HARMONIC RESONANCE OSCILLOSCOPE</span>
+          <canvas id="oscilloscope-canvas" class="hud-canvas" width="260" height="70"></canvas>
+        </div>
+
+        <div class="radar-container">
+          <span class="label">BTC TRANSACTION INFLOW RADAR</span>
+          <canvas id="radar-canvas" class="hud-canvas" width="260" height="90"></canvas>
+        </div>
+
+        <div class="terminal-container">
+          <span class="label">LIVE SYSTEM LOG</span>
+          <div id="terminal-log" class="font-mono">
+            <div>&gt; INITIALIZING CHAMBER LINK...</div>
+            <div>&gt; THREE.JS RENDERER CORE ATTACHED.</div>
+            <div>&gt; PROCEDURAL CRYSTAL V_1.1.0 LOADED.</div>
+            <div>&gt; GLOW RESONANCE STABILIZED AT 98.4%.</div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right Sidebar: Interactive Controls -->
+      <aside id="hud-right" class="hud-panel">
+        <div class="panel-corner top-left"></div>
+        <div class="panel-corner top-right"></div>
+        <div class="panel-corner bottom-left"></div>
+        <div class="panel-corner bottom-right"></div>
+
+        <h2 class="panel-title">CONTROL MATRIX</h2>
+
+        <div class="control-group">
+          <div class="control-header">
+            <span class="label">ROTATION VELOCITY</span>
+            <span class="value font-mono" id="ctrl-val-speed">1.0x</span>
+          </div>
+          <input type="range" id="ctrl-speed" min="0" max="40" value="10" step="1" class="slider" />
+        </div>
+
+        <div class="control-group">
+          <span class="label">CYBER SCAN CHANNELS</span>
+          <div class="toggle-grid">
+            <button class="btn-toggle active" id="btn-lasers">
+              <span class="btn-indicator"></span>
+              LASER SCAN
+            </button>
+            <button class="btn-toggle" id="btn-wireframe">
+              <span class="btn-indicator"></span>
+              WIREFRAME
+            </button>
+            <button class="btn-toggle" id="btn-holo">
+              <span class="btn-indicator"></span>
+              HOLO MODE
+            </button>
+            <button class="btn-toggle active" id="btn-hud">
+              <span class="btn-indicator"></span>
+              GRID HUD
+            </button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <span class="label">ENERGY CORE INJECTION</span>
+          <button id="btn-discharge" class="btn-primary">
+            <span class="btn-glow"></span>
+            DISCHARGE FLUX (CLICK)
+          </button>
+        </div>
+
+        <div class="btc-readout-box font-mono">
+          <div class="btc-title">BTC/USD CORE LINK</div>
+          <div class="btc-price-row">
+            <span id="btc-price" class="btc-value">$------.--</span>
+            <span id="btc-change" class="btc-change">--.--%</span>
+          </div>
+          <div class="btc-status-row">
+            <span>FLUX CONFIG:</span>
+            <span id="btc-core-status" class="status-stable">STABLE</span>
+          </div>
+          <div class="btc-sparkline-container">
+            <canvas id="btc-sparkline" class="hud-canvas" width="260" height="40"></canvas>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Footer: Location coordinates and instructions -->
+      <footer id="hud-footer">
+        <div class="footer-left font-mono">
+          [SYS_LINK_SECURE]
+        </div>
+        <div class="footer-center">
+          <p class="instruction">DRAG TO ROTATE CRYSTAL manually // CLICK TO BURST KINETIC ENERGY</p>
+        </div>
+        <div class="footer-right font-mono">
+          GRID_X: <span id="pos-x">0</span> // GRID_Y: <span id="pos-y">0</span>
+        </div>
+      </footer>
+
+      <!-- Dynamic Hover Readout (Tooltip that follows cursor) -->
+      <div id="cursor-telemetry" class="font-mono">
+        <div class="tooltip-line header">TARGET LOCK</div>
+        <div class="tooltip-line">CORE_DIST: <span id="tip-dist">--</span> m</div>
+        <div class="tooltip-line">SCAN_DENS: <span id="tip-dens">--</span> %</div>
+        <div class="tooltip-line">FLUX_INDX: <span id="tip-flux">--</span> eV</div>
+      </div>
+    </div>
+
+    <!-- Main Module Script -->
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
