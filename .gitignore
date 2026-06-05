@@ -1,0 +1,43 @@
+# Dependencies
+node_modules
+
+# Build output (regenerated via `npm run build`)
+dist
+dist-ssr
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Environment files
+*.local
+.env
+.env.*
+
+# Editor / IDE
+.vscode
+.idea
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+
+# Vite boilerplate (unused)
+src/counter.js
+src/assets/hero.png
+src/assets/javascript.svg
+src/assets/vite.svg
+
+# Preprocessing source image (only needed to re-run preprocess_bg.py)
+src/assets/original_bg.png
+
+# Empty public/assets (assets live in src/assets now)
+public/assets
